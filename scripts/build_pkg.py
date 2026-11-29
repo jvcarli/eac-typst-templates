@@ -71,6 +71,31 @@ def collect_files(ignores: list[tuple[bool, str]]) -> list[Path]:
     return sorted(files)
 
 
+def copy_package(target: Path) -> int:
+    """
+    Copy the package files (respecting .typstignore) into target,
+    replacing any previous contents. Returns the number of files copied.
+    """
+    files = collect_files(load_ignores())
+
+    if target.is_junction():
+        os.rmdir(target)  # removes only the junction, not what it points to
+        print("Replacing existing link.")
+    elif target.is_symlink():
+        target.unlink()
+        print("Replacing existing link.")
+    elif target.exists():
+        shutil.rmtree(target)
+        print("Overwriting existing copy.")
+
+    for rel in files:
+        dest = target / rel
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(REPO_ROOT / rel, dest)
+
+    return len(files)
+
+
 def main():
     target = REPO_ROOT / "build" / "package" / PKG_NAME
 
@@ -78,19 +103,9 @@ def main():
     print(f"  {REPO_ROOT}")
     print(f"  -> {target}")
 
-    ignores = load_ignores()
-    files = collect_files(ignores)
+    count = copy_package(target)
 
-    if target.exists():
-        shutil.rmtree(target)
-        print("Overwriting existing build.")
-
-    for rel in files:
-        dest = target / rel
-        dest.parent.mkdir(parents=True, exist_ok=True)
-        shutil.copy2(REPO_ROOT / rel, dest)
-
-    print(f"Done. ({len(files)} files)")
+    print(f"Done. ({count} files)")
 
 
 if __name__ == "__main__":

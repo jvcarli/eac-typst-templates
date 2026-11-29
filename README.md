@@ -22,6 +22,47 @@ desenvolvidos em [Typst](https://github.com/typst/typst).
 └── typst.toml              # Arquivo de manifesto com metadados do pacote
 ```
 
+## Instalação
+
+### Typst Universe
+
+O pacote ainda não está disponível no [Typst Universe](https://typst.app/universe/).
+Por enquanto, use a [instalação local](#local).
+
+### Local
+
+Para usar o pacote em outros projetos, instale-o localmente.
+Dentro do ambiente de desenvolvimento (veja [contribuindo](#contribuindo)), rode:
+
+```shell
+just install
+```
+
+O pacote é instalado em:
+
+- Windows: `%APPDATA%\typst\packages\local\eac-typst-templates\<versão>\`
+- Linux: `~/.local/share/typst/packages/local/eac-typst-templates/<versão>/`
+- macOS: `~/Library/Application Support/typst/packages/local/eac-typst-templates/<versão>/`
+
+sendo `<versão>` a versão definida no `typst.toml`.
+
+Para importar o pacote, use o _namespace_ `@local` e a versão instalada.
+Por exemplo, para a versão `0.1.0`:
+
+```typst
+#import "@local/eac-typst-templates:0.1.0": templates
+```
+
+> [!NOTE]
+> Alterações feitas no repositório não são refletidas automaticamente no pacote instalado.
+> Após modificar o pacote, rode `just install` novamente para atualizá-lo.
+> Para removê-lo, rode `just uninstall`.
+> Apenas a versão declarada no `typst.toml` é removida; as demais, caso existam, são mantidas.
+
+> [!NOTE]
+> Se você definiu a variável `TYPST_PACKAGE_PATH`, o pacote é instalado em
+> `$TYPST_PACKAGE_PATH/local/eac-typst-templates/<versão>/`.
+
 ## Contribuindo
 
 Contribuições são bem-vindas!
