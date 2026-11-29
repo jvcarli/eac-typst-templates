@@ -46,6 +46,14 @@ dev-docs:
 package:
   python scripts/build_pkg.py
 
+# Install the package locally so other projects can use #import "@local/eac-typst-templates:<version>"
+install:
+  python scripts/install_pkg.py
+
+# Remove the locally installed package (uses the version listed in typst.toml)
+uninstall:
+  python scripts/install_pkg.py --uninstall
+
 # Clean build artifacts
 clean:
   @{{rmrf}} {{BUILD_DIR}}
